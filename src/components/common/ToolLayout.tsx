@@ -56,7 +56,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({ tool, children }) => {
       priceCurrency: 'USD',
     },
     description: tool.metaDescription,
-    url: `${SITE_CONFIG.baseUrl}/#/tools/${tool.slug}`,
+    url: `${SITE_CONFIG.baseUrl}/tools/${tool.slug}`,
   };
 
   const relatedTools = TOOLS.filter(t => tool.relatedToolSlugs.includes(t.slug) || (t.category === tool.category && t.id !== tool.id)).slice(0, 3);
@@ -66,7 +66,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({ tool, children }) => {
       <SEO
         title={tool.metaTitle}
         description={tool.metaDescription}
-        canonical={`${SITE_CONFIG.baseUrl}/#/tools/${tool.slug}`}
+        canonical={`${SITE_CONFIG.baseUrl}/tools/${tool.slug}`}
         keywords={tool.keywords}
         schema={schema}
       />

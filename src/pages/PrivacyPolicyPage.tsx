@@ -11,7 +11,7 @@ export const PrivacyPolicyPage: React.FC = () => {
       <SEO
         title="Privacy Policy - ToolNest"
         description="Read ToolNest's privacy policy. Learn how our client-side processing guarantees your data, files, and images are never collected or stored on remote servers."
-        canonicalUrl={`${SITE_CONFIG.baseUrl}/#/privacy-policy`}
+        canonicalUrl={`${SITE_CONFIG.baseUrl}/privacy`}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

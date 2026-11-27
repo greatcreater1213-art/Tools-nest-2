@@ -11,7 +11,7 @@ export const AboutPage: React.FC = () => {
       <SEO
         title="About Us - ToolNest | Free Client-Side Utilities"
         description="Learn more about ToolNest's mission to provide fast, completely free, and 100% private online utilities without server uploads."
-        canonicalUrl={`${SITE_CONFIG.baseUrl}/#/about`}
+        canonicalUrl={`${SITE_CONFIG.baseUrl}/about`}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

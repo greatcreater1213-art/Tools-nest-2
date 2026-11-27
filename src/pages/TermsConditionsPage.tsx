@@ -11,7 +11,7 @@ export const TermsConditionsPage: React.FC = () => {
       <SEO
         title="Terms & Conditions - ToolNest"
         description="Read the terms and conditions for using ToolNest free online utility tools and services."
-        canonicalUrl={`${SITE_CONFIG.baseUrl}/#/terms`}
+        canonicalUrl={`${SITE_CONFIG.baseUrl}/terms`}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

@@ -24,7 +24,7 @@ export const ContactPage: React.FC = () => {
       <SEO
         title="Contact Us - ToolNest Support & Feedback"
         description="Get in touch with the ToolNest team for support, tool suggestions, bug reports, and general feedback."
-        canonicalUrl={`${SITE_CONFIG.baseUrl}/#/contact`}
+        canonicalUrl={`${SITE_CONFIG.baseUrl}/contact`}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

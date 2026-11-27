@@ -15,7 +15,11 @@ export const SEO: React.FC<SEOProps> = ({ title, description, canonical, canonic
     ? (title.includes(SITE_CONFIG.name) ? title : `${title} | ${SITE_CONFIG.name}`)
     : `${SITE_CONFIG.name} - ${SITE_CONFIG.tagline}`;
   const metaDesc = description || SITE_CONFIG.description;
-  const canonicalUrl = canonical || propCanonicalUrl || (typeof window !== 'undefined' ? window.location.href : SITE_CONFIG.url);
+  const rawFallbackUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${window.location.pathname}`
+      : `${SITE_CONFIG.baseUrl}/`;
+  const canonicalUrl = (canonical || propCanonicalUrl || rawFallbackUrl).split('#')[0];
 
   useEffect(() => {
     // Update Document Title
@@ -55,6 +59,13 @@ export const SEO: React.FC<SEOProps> = ({ title, description, canonical, canonic
       document.head.appendChild(ogUrlTag);
     }
     ogUrlTag.setAttribute('content', canonicalUrl);
+
+    // Update Twitter Card tags
+    const twitterTitleTag = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitleTag) twitterTitleTag.setAttribute('content', fullTitle);
+
+    const twitterDescTag = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescTag) twitterDescTag.setAttribute('content', metaDesc);
 
     // Update Canonical link
     let canonicalLink = document.querySelector('link[rel="canonical"]');

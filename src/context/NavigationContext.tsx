@@ -23,7 +23,7 @@ const NavigationContext = createContext<NavigationContextType | undefined>(undef
 
 function parsePathAndQuery(rawPath: string, queryString?: string): { route: PageRoute; path: string } {
   const [cleanPathOnly, inlineQuery] = rawPath.split('?');
-  const path = (cleanPathOnly || '').replace(/^\/+/, '').trim();
+  const path = (cleanPathOnly || '').replace(/^\/+|\/+$/g, '').trim();
   const query = inlineQuery || (queryString ? queryString.replace(/^\?/, '') : '');
 
   if (!path || path === '') {
@@ -48,7 +48,7 @@ function parsePathAndQuery(rawPath: string, queryString?: string): { route: Page
 
   if (path === 'about') return { route: { type: 'about' }, path: '/about' };
   if (path === 'contact') return { route: { type: 'contact' }, path: '/contact' };
-  if (path === 'privacy' || path === 'privacy-policy') return { route: { type: 'privacy' }, path: '/privacy-policy' };
+  if (path === 'privacy' || path === 'privacy-policy') return { route: { type: 'privacy' }, path: '/privacy' };
   if (path === 'terms' || path === 'terms-and-conditions') return { route: { type: 'terms' }, path: '/terms' };
   if (path === 'disclaimer') return { route: { type: 'disclaimer' }, path: '/disclaimer' };
 

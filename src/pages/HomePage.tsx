@@ -33,7 +33,7 @@ export const HomePage: React.FC = () => {
     return matchesCategory && matchesSearch;
   });
 
-  const popularTools = TOOLS.filter(t => t.popular);
+  const popularTools = TOOLS.filter(t => t.popular).slice(0, 8);
 
   return (
     <>
@@ -41,7 +41,7 @@ export const HomePage: React.FC = () => {
         title="ToolNest - Free Online AI & Utility Tools | 100% Client-Side"
         description="Fast, free, and private online tools: image compressor, resizer, format converter, word counter, QR generator, password generator, and unit calculators."
         keywords={['free online tools', 'image compressor', 'qr code generator', 'password generator', 'word counter', 'unit converter']}
-        canonicalUrl={SITE_CONFIG.baseUrl}
+        canonicalUrl={`${SITE_CONFIG.baseUrl}/`}
       />
 
       <div className="space-y-12 pb-16">
@@ -130,6 +130,79 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
+        {/* Search Results (when user searches from Homepage Hero) */}
+        {searchQuery.trim() && (
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                  Search Results
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Showing {filteredTools.length} matching {filteredTools.length === 1 ? 'tool' : 'tools'} for "{searchQuery}"
+                </p>
+              </div>
+              <button
+                onClick={() => setSearchQuery('')}
+                className="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 self-start sm:self-auto"
+              >
+                Clear Search
+              </button>
+            </div>
+
+            {filteredTools.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredTools.map(tool => (
+                  <div
+                    key={tool.id}
+                    onClick={() => navigateTool(tool.slug)}
+                    className="bg-white border border-slate-200/90 hover:border-blue-400 rounded-2xl p-5 shadow-2xs hover:shadow-md transition-all duration-200 cursor-pointer group flex flex-col justify-between"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="w-11 h-11 rounded-xl bg-blue-50/80 text-blue-600 flex items-center justify-center group-hover:scale-105 transition">
+                          <IconHelper name={tool.icon} className="w-5 h-5" />
+                        </div>
+                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                          {tool.category}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition">
+                          {tool.name}
+                        </h3>
+                        <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
+                          {tool.shortDescription}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 mt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-600">
+                      <span>Use Tool Free</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-12 text-center space-y-3">
+                <Search className="w-8 h-8 text-slate-400 mx-auto" />
+                <h3 className="text-base font-bold text-slate-800">No matching tools found</h3>
+                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                  No utilities matched your search term "{searchQuery}". Try searching for words like "image", "calculate", or "password".
+                </p>
+                <button
+                  onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
+                  className="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl"
+                >
+                  Reset Search
+                </button>
+              </div>
+            )}
+          </section>
+        )}
+
         {/* Popular / Trending Highlights */}
         {!searchQuery && (
           <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -144,7 +217,7 @@ export const HomePage: React.FC = () => {
                 onClick={() => navigateTo('/all-tools')}
                 className="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
               >
-                <span>View All 15 Tools</span>
+                <span>View All {TOOLS.length} Tools</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -187,97 +260,63 @@ export const HomePage: React.FC = () => {
           </section>
         )}
 
-        {/* Category Filters & Full Tools Grid */}
+        {/* Browse Tools by Category (Links to Complete Directory) */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                All Available Utility Tools
+                Browse Tools by Category
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                Showing {filteredTools.length} of {TOOLS.length} tools
+                Choose a category to explore all {TOOLS.length} browser utilities in our complete directory
               </p>
             </div>
-
-            {/* Category Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
-              <button
-                onClick={() => setSelectedCategory('all')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
-                  selectedCategory === 'all'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
-              >
-                All Tools ({TOOLS.length})
-              </button>
-              {CATEGORIES.map(cat => (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
-                    selectedCategory === cat.id
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
+            <button
+              onClick={() => navigateTo('/all-tools')}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition self-start sm:self-auto"
+            >
+              <Layers className="w-4 h-4" />
+              <span>Open Full Directory ({TOOLS.length})</span>
+            </button>
           </div>
 
-          {/* Tools Grid */}
-          {filteredTools.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredTools.map(tool => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {CATEGORIES.map(cat => {
+              const catTools = TOOLS.filter(t => t.category === cat.id);
+              return (
                 <div
-                  key={tool.id}
-                  onClick={() => navigateTool(tool.slug)}
+                  key={cat.id}
+                  onClick={() => navigateTo(`/all-tools?category=${cat.id}`)}
                   className="bg-white border border-slate-200/90 hover:border-blue-400 rounded-2xl p-5 shadow-2xs hover:shadow-md transition-all duration-200 cursor-pointer group flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="w-11 h-11 rounded-xl bg-blue-50/80 text-blue-600 flex items-center justify-center group-hover:scale-105 transition">
-                        <IconHelper name={tool.icon} className="w-5 h-5" />
+                        <IconHelper name={cat.icon} className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                        {tool.category}
+                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600">
+                        {catTools.length} Tools
                       </span>
                     </div>
 
                     <div>
                       <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition">
-                        {tool.name}
+                        {cat.name}
                       </h3>
-                      <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
-                        {tool.shortDescription}
+                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        {cat.description}
                       </p>
                     </div>
                   </div>
 
                   <div className="pt-4 mt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-600">
-                    <span>Use Tool Free</span>
+                    <span>Explore {cat.name}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
                   </div>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-12 text-center space-y-3">
-              <Search className="w-8 h-8 text-slate-400 mx-auto" />
-              <h3 className="text-base font-bold text-slate-800">No matching tools found</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                No utilities matched your search term "{searchQuery}". Try selecting "All Tools" or searching for words like "image", "calculate", or "password".
-              </p>
-              <button
-                onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
-                className="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl"
-              >
-                Reset Filters
-              </button>
-            </div>
-          )}
+              );
+            })}
+          </div>
         </section>
 
         {/* Content Ad Slot */}
@@ -370,7 +409,7 @@ export const HomePage: React.FC = () => {
                 Do I need to create an account or pay to use ToolNest?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                No registration or subscription is required. All 15+ tools are 100% free to use with unlimited operations.
+                No registration or subscription is required. All {TOOLS.length} tools are 100% free to use with unlimited operations.
               </p>
             </div>
 

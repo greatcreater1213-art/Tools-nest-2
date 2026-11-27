@@ -11,7 +11,7 @@ export const DisclaimerPage: React.FC = () => {
       <SEO
         title="Disclaimer - ToolNest"
         description="Legal disclaimer regarding the accuracy of calculation tools, third-party advertising, and informational content on ToolNest."
-        canonicalUrl={`${SITE_CONFIG.baseUrl}/#/disclaimer`}
+        canonicalUrl={`${SITE_CONFIG.baseUrl}/disclaimer`}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

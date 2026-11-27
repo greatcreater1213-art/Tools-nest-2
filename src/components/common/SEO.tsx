@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useLayoutEffect } from 'react';
 import { SITE_CONFIG } from '../../config/siteConfig';
 
 interface SEOProps {
@@ -21,54 +21,48 @@ export const SEO: React.FC<SEOProps> = ({ title, description, canonical, canonic
       : `${SITE_CONFIG.baseUrl}/`;
   const canonicalUrl = (canonical || propCanonicalUrl || rawFallbackUrl).split('#')[0];
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Update Document Title
     document.title = fullTitle;
 
+    const upsertMeta = (attr: 'name' | 'property', key: string, content: string) => {
+      let tag = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attr, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    };
+
     // Update Meta Description
-    let metaDescriptionTag = document.querySelector('meta[name="description"]');
-    if (!metaDescriptionTag) {
-      metaDescriptionTag = document.createElement('meta');
-      metaDescriptionTag.setAttribute('name', 'description');
-      document.head.appendChild(metaDescriptionTag);
-    }
-    metaDescriptionTag.setAttribute('content', metaDesc);
+    upsertMeta('name', 'description', metaDesc);
 
     // Update Meta Keywords if provided
     if (keywords && keywords.length > 0) {
-      let metaKeywordsTag = document.querySelector('meta[name="keywords"]');
-      if (!metaKeywordsTag) {
-        metaKeywordsTag = document.createElement('meta');
-        metaKeywordsTag.setAttribute('name', 'keywords');
-        document.head.appendChild(metaKeywordsTag);
-      }
-      metaKeywordsTag.setAttribute('content', keywords.join(', '));
+      upsertMeta('name', 'keywords', keywords.join(', '));
     }
 
     // Update Open Graph tags
-    let ogTitleTag = document.querySelector('meta[property="og:title"]');
-    if (ogTitleTag) ogTitleTag.setAttribute('content', fullTitle);
-
-    let ogDescTag = document.querySelector('meta[property="og:description"]');
-    if (ogDescTag) ogDescTag.setAttribute('content', metaDesc);
-
-    let ogUrlTag = document.querySelector('meta[property="og:url"]');
-    if (!ogUrlTag) {
-      ogUrlTag = document.createElement('meta');
-      ogUrlTag.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrlTag);
-    }
-    ogUrlTag.setAttribute('content', canonicalUrl);
+    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:title', fullTitle);
+    upsertMeta('property', 'og:description', metaDesc);
+    upsertMeta('property', 'og:url', canonicalUrl);
 
     // Update Twitter Card tags
-    const twitterTitleTag = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitleTag) twitterTitleTag.setAttribute('content', fullTitle);
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', fullTitle);
+    upsertMeta('name', 'twitter:description', metaDesc);
+    upsertMeta('name', 'twitter:url', canonicalUrl);
 
-    const twitterDescTag = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescTag) twitterDescTag.setAttribute('content', metaDesc);
-
-    // Update Canonical link
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    // Ensure a single dynamic self-referencing Canonical link tag
+    const existingCanonicals = document.querySelectorAll('link[rel="canonical"]');
+    let canonicalLink = existingCanonicals[0] as HTMLLinkElement | undefined;
+    if (existingCanonicals.length > 1) {
+      existingCanonicals.forEach((node, index) => {
+        if (index > 0) node.remove();
+      });
+    }
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');

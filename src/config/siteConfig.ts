@@ -139,9 +139,13 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'How do I keep my image from looking squished or stretched?',
         answer: 'Keep the "Maintain Aspect Ratio" checkbox checked. When you change width, height automatically calculates proportionally.'
+      },
+      {
+        question: 'Can I resize images privately without uploading them to a server?',
+        answer: 'Yes. All image resizing runs locally in your browser using HTML5 Canvas, so your photos never leave your device.'
       }
     ],
-    relatedToolSlugs: ['image-compressor', 'jpg-to-png', 'png-to-jpg']
+    relatedToolSlugs: ['image-compressor', 'image-cropper', 'jpg-to-png', 'png-to-jpg']
   },
 
   // 3. JPG to PNG Converter
@@ -174,9 +178,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Why should I convert JPG to PNG?',
         answer: 'PNG uses lossless compression, making it ideal for graphics with text, logos, screenshots, or when you plan to edit the image repeatedly without losing quality.'
+      },
+      {
+        question: 'Does converting JPG to PNG work offline in my browser?',
+        answer: 'Yes. Once the page loads, all JPG-to-PNG rendering is handled locally via HTML5 Canvas with zero server uploads.'
+      },
+      {
+        question: 'Will my converted PNG file keep the original image dimensions?',
+        answer: 'Yes, the output PNG preserves the exact pixel width and height of your original JPG image.'
       }
     ],
-    relatedToolSlugs: ['png-to-jpg', 'image-compressor', 'image-resizer']
+    relatedToolSlugs: ['png-to-jpg', 'image-compressor', 'image-resizer', 'image-cropper']
   },
 
   // 4. PNG to JPG Converter
@@ -209,9 +221,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Why does my transparent PNG need a background color in JPG?',
         answer: 'The JPG format does not support transparency. ToolNest lets you select a clean background color (such as white) so transparent areas blend seamlessly.'
+      },
+      {
+        question: 'How much smaller is a JPG compared to a PNG file?',
+        answer: 'For photographs and complex graphics, converting PNG to JPG at 80–90% quality often reduces file size by 50% to 80% with minimal visual difference.'
+      },
+      {
+        question: 'Are my PNG images uploaded anywhere during conversion?',
+        answer: 'No. Your files stay strictly inside your browser memory and are never transmitted to any external server.'
       }
     ],
-    relatedToolSlugs: ['jpg-to-png', 'image-compressor', 'image-resizer']
+    relatedToolSlugs: ['jpg-to-png', 'image-compressor', 'image-resizer', 'image-cropper']
   },
 
   // 5. Word Counter
@@ -249,9 +269,13 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Is there a limit on how much text I can paste?',
         answer: 'No! Because ToolNest runs directly in your browser, you can paste tens of thousands of words with zero lag.'
+      },
+      {
+        question: 'Does the Word Counter also analyze keyword density?',
+        answer: 'Yes. It automatically calculates your most frequently used words and their percentage density so writers and SEOs can balance content naturally.'
       }
     ],
-    relatedToolSlugs: ['character-counter', 'text-case-converter', 'remove-extra-spaces']
+    relatedToolSlugs: ['character-counter', 'text-case-converter', 'remove-extra-spaces', 'json-formatter']
   },
 
   // 6. Character Counter
@@ -284,9 +308,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'What is the ideal length for an SEO Meta Description?',
         answer: 'Most search engines truncate meta descriptions after 155–160 characters. ToolNest helps you craft the optimal length.'
+      },
+      {
+        question: 'Does the Character Counter count spaces and line breaks?',
+        answer: 'Yes. It displays both total characters (including spaces) and characters without spaces simultaneously so you can meet any platform rule.'
+      },
+      {
+        question: 'Is my pasted text stored or logged?',
+        answer: 'Never. All counting happens in real time inside your browser memory with zero server requests.'
       }
     ],
-    relatedToolSlugs: ['word-counter', 'text-case-converter', 'remove-extra-spaces']
+    relatedToolSlugs: ['word-counter', 'text-case-converter', 'remove-extra-spaces', 'url-encoder-decoder']
   },
 
   // 7. Percentage Calculator
@@ -320,9 +352,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'How do you calculate percentage increase?',
         answer: 'Subtract the original value from the new value, divide the difference by the original value, and multiply by 100: ((New - Old) / Old) * 100.'
+      },
+      {
+        question: 'Can I calculate discounts and sales tax with this tool?',
+        answer: 'Yes. Use the Add/Subtract Percentage mode to quickly add tax or subtract a discount percentage from any price.'
+      },
+      {
+        question: 'Does the calculator show the formula used for each result?',
+        answer: 'Yes, every calculation includes a clear step-by-step formula breakdown so you can verify the math easily.'
       }
     ],
-    relatedToolSlugs: ['age-calculator', 'unit-converter']
+    relatedToolSlugs: ['discount-calculator', 'age-calculator', 'unit-converter', 'bmi-calculator']
   },
 
   // 8. QR Code Generator
@@ -361,9 +401,13 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Can I use these QR codes for commercial projects and print flyers?',
         answer: 'Yes, all generated QR codes are 100% free for both personal and commercial use.'
+      },
+      {
+        question: 'Can I generate WiFi and WhatsApp QR codes without an account?',
+        answer: 'Yes. Select WiFi, WhatsApp, vCard, or URL from the generator tabs and download your high-resolution PNG immediately.'
       }
     ],
-    relatedToolSlugs: ['whatsapp-link-generator', 'password-generator', 'color-picker']
+    relatedToolSlugs: ['whatsapp-link-generator', 'password-generator', 'color-picker', 'url-encoder-decoder']
   },
 
   // 9. Password Generator
@@ -402,9 +446,13 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'What is considered a strong password length?',
         answer: 'Security experts recommend a minimum length of 16 characters containing a mix of letters, numbers, and symbols to resist brute-force attacks.'
+      },
+      {
+        question: 'How does ToolNest ensure true randomness?',
+        answer: 'It uses your browser’s built-in window.crypto.getRandomValues API rather than basic Math.random(), providing cryptographic-grade entropy.'
       }
     ],
-    relatedToolSlugs: ['qr-code-generator', 'text-case-converter']
+    relatedToolSlugs: ['qr-code-generator', 'text-case-converter', 'url-encoder-decoder', 'json-formatter']
   },
 
   // 10. Text Case Converter
@@ -438,9 +486,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'What is Title Case?',
         answer: 'Title Case capitalizes the first letter of major words while keeping minor words (like and, in, the, of) lowercase for clean headings.'
+      },
+      {
+        question: 'Does this converter support developer naming formats like camelCase and snake_case?',
+        answer: 'Yes. In addition to standard writing cases, it supports camelCase, PascalCase, snake_case, kebab-case, and CONSTANT_CASE.'
+      },
+      {
+        question: 'Can I download the converted text as a file?',
+        answer: 'Yes, you can either copy the transformed text in one click or download it directly as a .txt file.'
       }
     ],
-    relatedToolSlugs: ['remove-extra-spaces', 'word-counter', 'character-counter']
+    relatedToolSlugs: ['remove-extra-spaces', 'word-counter', 'character-counter', 'json-formatter']
   },
 
   // 11. Remove Extra Spaces
@@ -474,9 +530,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Can this tool fix copy-pasted text from PDF files?',
         answer: 'Yes! PDF copies often introduce broken spaces and ragged empty lines. This tool normalizes the spacing into smooth, readable paragraphs.'
+      },
+      {
+        question: 'Does it also remove leading and trailing spaces on each line?',
+        answer: 'Yes. You can toggle line trimming, blank-line removal, and tab-to-space conversion to clean up any document or code block.'
+      },
+      {
+        question: 'Is my pasted text sent to a backend server?',
+        answer: 'No. All whitespace cleanup executes locally in your browser with complete privacy.'
       }
     ],
-    relatedToolSlugs: ['text-case-converter', 'word-counter', 'character-counter']
+    relatedToolSlugs: ['text-case-converter', 'word-counter', 'character-counter', 'json-formatter']
   },
 
   // 12. WhatsApp Link Generator
@@ -514,9 +578,13 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Is this service affiliated with WhatsApp?',
         answer: 'No. ToolNest is an independent utility provider. WhatsApp is a registered trademark of Meta Platforms, Inc.'
+      },
+      {
+        question: 'Can I include a pre-filled welcome message and download a QR code?',
+        answer: 'Yes. Add any custom message, test the wa.me link live, and download a matching scannable QR code for flyers or social profiles.'
       }
     ],
-    relatedToolSlugs: ['qr-code-generator', 'password-generator', 'color-picker']
+    relatedToolSlugs: ['qr-code-generator', 'url-encoder-decoder', 'password-generator', 'color-picker']
   },
 
   // 13. Color Picker
@@ -551,9 +619,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'What is WCAG color contrast compliance?',
         answer: 'WCAG guidelines ensure text has sufficient contrast against its background. Level AA requires at least 4.5:1 for normal body text, while AAA requires 7:1.'
+      },
+      {
+        question: 'Which color formats can I convert between?',
+        answer: 'You can pick or enter any color and instantly convert between HEX, RGB, RGBA, HSL, HSV, and CMYK values.'
+      },
+      {
+        question: 'Does the Color Picker generate matching color palettes?',
+        answer: 'Yes, it automatically computes Complementary, Analogous, Triadic, and Tetradic harmony palettes for your selected color.'
       }
     ],
-    relatedToolSlugs: ['unit-converter', 'qr-code-generator', 'image-compressor']
+    relatedToolSlugs: ['unit-converter', 'qr-code-generator', 'image-compressor', 'image-cropper']
   },
 
   // 14. Unit Converter
@@ -588,9 +664,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Does this calculator use decimal (1000) or binary (1024) data sizes?',
         answer: 'The Data Storage converter uses standard binary computing units where 1 KB = 1024 Bytes, 1 MB = 1024 KB, and 1 GB = 1024 MB.'
+      },
+      {
+        question: 'How many measurement categories does the Unit Converter support?',
+        answer: 'It covers 7 major categories: Length, Weight/Mass, Temperature, Area, Data Storage, Time, and Speed.'
+      },
+      {
+        question: 'Do conversions update automatically as I type?',
+        answer: 'Yes, both input boxes support live bi-directional conversion and include a one-click swap button.'
       }
     ],
-    relatedToolSlugs: ['percentage-calculator', 'age-calculator', 'color-picker']
+    relatedToolSlugs: ['percentage-calculator', 'age-calculator', 'bmi-calculator', 'color-picker']
   },
 
   // 15. Age Calculator
@@ -624,9 +708,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Does the age calculation account for leap years?',
         answer: 'Yes! ToolNest takes full account of February 29 leap years and exact calendar day differences for 100% precision.'
+      },
+      {
+        question: 'Can I calculate my age as of a past or future date?',
+        answer: 'Yes, simply adjust the "Age as of" date field to compute your exact age on any target date.'
+      },
+      {
+        question: 'What additional lifespan statistics are shown?',
+        answer: 'Along with years, months, and days, it calculates total months, weeks, days, hours, minutes, your birth weekday, and a next-birthday countdown.'
       }
     ],
-    relatedToolSlugs: ['percentage-calculator', 'unit-converter', 'date-difference']
+    relatedToolSlugs: ['date-difference', 'percentage-calculator', 'bmi-calculator', 'unit-converter']
   },
 
   // 16. PDF to JPG
@@ -659,9 +751,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Are my PDF documents uploaded to a server?',
         answer: 'No. All PDF page parsing and image rendering happen entirely inside your web browser.'
+      },
+      {
+        question: 'Can I convert specific pages instead of the whole PDF?',
+        answer: 'Yes. After loading your PDF, you can preview every page and select individual pages or click Select All before downloading.'
+      },
+      {
+        question: 'What image quality does the PDF to JPG converter produce?',
+        answer: 'Pages are rendered at high resolution (2x retina scale) so text, charts, and graphics stay crisp and readable.'
       }
     ],
-    relatedToolSlugs: ['jpg-to-pdf', 'merge-pdf', 'compress-pdf']
+    relatedToolSlugs: ['jpg-to-pdf', 'merge-pdf', 'compress-pdf', 'image-compressor']
   },
 
   // 17. JPG to PDF
@@ -694,9 +794,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Can I add multiple photos at once?',
         answer: 'Yes! You can upload dozens of photos simultaneously and reorder them before generating your PDF.'
+      },
+      {
+        question: 'Which image formats are supported for PDF conversion?',
+        answer: 'You can combine JPG, JPEG, PNG, and WebP images into a single multi-page PDF document.'
+      },
+      {
+        question: 'Can I choose A4 or US Letter page size?',
+        answer: 'Yes, you can pick A4, US Letter, or Fit-to-Image sizing along with Portrait or Landscape orientation.'
       }
     ],
-    relatedToolSlugs: ['pdf-to-jpg', 'merge-pdf', 'image-compressor']
+    relatedToolSlugs: ['pdf-to-jpg', 'merge-pdf', 'compress-pdf', 'image-compressor']
   },
 
   // 18. Merge PDF
@@ -729,9 +837,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Does merging alter the quality of my PDF text or images?',
         answer: 'No. ToolNest copies PDF object streams directly, preserving 100% of original vector quality and text clarity.'
+      },
+      {
+        question: 'Can I reorder my PDF files before combining them?',
+        answer: 'Yes. Use the intuitive up and down controls to arrange your PDF documents in the exact sequence you need.'
+      },
+      {
+        question: 'Is it safe to merge confidential PDF contracts here?',
+        answer: 'Yes, all merging happens locally in browser memory with zero server uploads or file storage.'
       }
     ],
-    relatedToolSlugs: ['compress-pdf', 'pdf-to-jpg', 'jpg-to-pdf']
+    relatedToolSlugs: ['compress-pdf', 'pdf-to-jpg', 'jpg-to-pdf', 'image-compressor']
   },
 
   // 19. Compress PDF
@@ -764,9 +880,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Why compress PDFs client-side?',
         answer: 'Client-side compression ensures confidential contracts, bank statements, and tax files never touch a remote server.'
+      },
+      {
+        question: 'How does browser-based PDF compression reduce file size?',
+        answer: 'It compacts internal object streams, optimizes cross-reference tables, and removes redundant metadata without altering document readability.'
+      },
+      {
+        question: 'Can I see how much space was saved before downloading?',
+        answer: 'Yes, the tool displays original size, compressed size, and exact percentage saved immediately after processing.'
       }
     ],
-    relatedToolSlugs: ['merge-pdf', 'pdf-to-jpg', 'image-compressor']
+    relatedToolSlugs: ['merge-pdf', 'pdf-to-jpg', 'jpg-to-pdf', 'image-compressor']
   },
 
   // 20. Image Cropper
@@ -799,9 +923,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'What aspect ratio is best for social media profiles?',
         answer: 'Use 1:1 Square for profile photos and avatars, 16:9 for YouTube thumbnails or landscape headers, and 9:16 for Instagram Stories and TikToks.'
+      },
+      {
+        question: 'Can I crop an image to custom dimensions without a fixed ratio?',
+        answer: 'Yes, choose Freeform mode to drag and size the crop box to any exact pixel width and height.'
+      },
+      {
+        question: 'What output formats can I download after cropping?',
+        answer: 'You can export your cropped image as a lossless PNG or a quality-adjustable JPG directly from your browser.'
       }
     ],
-    relatedToolSlugs: ['image-resizer', 'image-compressor', 'png-to-jpg']
+    relatedToolSlugs: ['image-resizer', 'image-compressor', 'png-to-jpg', 'jpg-to-png']
   },
 
   // 21. JSON Formatter
@@ -835,9 +967,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Is my JSON data sent to any server?',
         answer: 'No. All JSON parsing and formatting execute strictly inside your local browser JavaScript engine.'
+      },
+      {
+        question: 'Does the validator point out syntax errors in broken JSON?',
+        answer: 'Yes. If your JSON has missing commas, unclosed brackets, or invalid quotes, the validator highlights the error immediately.'
+      },
+      {
+        question: 'Can I both prettify and minify JSON?',
+        answer: 'Yes, you can format JSON with 2-space, 4-space, or tab indentation, or minify it into a compact single line for production payloads.'
       }
     ],
-    relatedToolSlugs: ['url-encoder-decoder', 'word-counter', 'character-counter']
+    relatedToolSlugs: ['url-encoder-decoder', 'word-counter', 'character-counter', 'text-case-converter']
   },
 
   // 22. URL Encoder / Decoder
@@ -870,9 +1010,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'What is the difference between encodeURI and encodeURIComponent?',
         answer: 'encodeURIComponent encodes all special characters including ?, =, &, and / (ideal for query parameters), while encodeURI preserves URL protocol and directory slashes.'
+      },
+      {
+        question: 'Can I decode percent-encoded strings like %20 and %3A?',
+        answer: 'Yes, switch to URL Decode mode to convert percent-encoded URLs back into clean, human-readable text instantly.'
+      },
+      {
+        question: 'Are URLs or query tokens stored anywhere?',
+        answer: 'No. All encoding and decoding happen strictly in your browser with zero server logging.'
       }
     ],
-    relatedToolSlugs: ['json-formatter', 'qr-code-generator', 'whatsapp-link-generator']
+    relatedToolSlugs: ['json-formatter', 'qr-code-generator', 'whatsapp-link-generator', 'text-case-converter']
   },
 
   // 23. BMI Calculator
@@ -905,9 +1053,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'What is considered a normal healthy BMI range?',
         answer: 'According to the World Health Organization, a normal BMI for adults falls between 18.5 and 24.9.'
+      },
+      {
+        question: 'Does the BMI Calculator support both Metric and Imperial units?',
+        answer: 'Yes, you can switch seamlessly between Metric (cm, kg) and Imperial (ft, in, lbs) measurements.'
+      },
+      {
+        question: 'Are my health metrics saved on any server?',
+        answer: 'No. Your height, weight, and BMI results stay private inside your browser and are never stored.'
       }
     ],
-    relatedToolSlugs: ['age-calculator', 'percentage-calculator', 'unit-converter']
+    relatedToolSlugs: ['age-calculator', 'percentage-calculator', 'unit-converter', 'date-difference']
   },
 
   // 24. Discount Calculator
@@ -941,9 +1097,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'How do stacked discounts work?',
         answer: 'A second discount is calculated on the remaining discounted price after the first discount has been deducted, matching retail store checkout policies.'
+      },
+      {
+        question: 'Can I include local sales tax in the final sale price?',
+        answer: 'Yes. Enter an optional sales tax percentage and the calculator applies it to the discounted subtotal automatically.'
+      },
+      {
+        question: 'Which currencies are supported?',
+        answer: 'You can switch between USD ($), EUR (€), GBP (£), INR (₹), JPY (¥), and CAD (C$) for accurate localized receipts.'
       }
     ],
-    relatedToolSlugs: ['percentage-calculator', 'unit-converter', 'bmi-calculator']
+    relatedToolSlugs: ['percentage-calculator', 'unit-converter', 'bmi-calculator', 'date-difference']
   },
 
   // 25. Date Difference Calculator
@@ -977,9 +1141,17 @@ export const TOOLS: ToolItem[] = [
       {
         question: 'Does this calculator separate working days from weekend days?',
         answer: 'Yes! The calculator automatically computes Monday–Friday working days versus Saturday–Sunday weekend days within your selected date span.'
+      },
+      {
+        question: 'Can I include the end date in the total day count?',
+        answer: 'Yes, toggle the "Include End Date" option whenever you need inclusive day counting for schedules or rentals.'
+      },
+      {
+        question: 'Does it handle leap years and differing month lengths?',
+        answer: 'Yes, calendar math accurately accounts for 28-, 29-, 30-, and 31-day months as well as February 29 leap years.'
       }
     ],
-    relatedToolSlugs: ['age-calculator', 'percentage-calculator', 'unit-converter']
+    relatedToolSlugs: ['age-calculator', 'percentage-calculator', 'unit-converter', 'discount-calculator']
   }
 ];
 

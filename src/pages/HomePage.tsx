@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigation } from '../context/NavigationContext';
-import { SITE_CONFIG, TOOLS, CATEGORIES } from '../config/siteConfig';
+import { SITE_CONFIG, TOOLS, CATEGORIES, HOMEPAGE_FAQS } from '../config/siteConfig';
 import { IconHelper } from '../components/common/IconHelper';
 import { SEO } from '../components/common/SEO';
 import { AdSlot } from '../components/common/AdSlot';
@@ -35,6 +35,34 @@ export const HomePage: React.FC = () => {
 
   const popularTools = TOOLS.filter(t => t.popular).slice(0, 8);
 
+  const homeSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: SITE_CONFIG.name,
+        url: `${SITE_CONFIG.baseUrl}/`,
+        description: SITE_CONFIG.description,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE_CONFIG.baseUrl}/all-tools?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: HOMEPAGE_FAQS.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
       <SEO
@@ -42,6 +70,7 @@ export const HomePage: React.FC = () => {
         description="Fast, free, and private online tools: image compressor, resizer, format converter, word counter, QR generator, password generator, and unit calculators."
         keywords={['free online tools', 'image compressor', 'qr code generator', 'password generator', 'word counter', 'unit converter']}
         canonicalUrl={`${SITE_CONFIG.baseUrl}/`}
+        schema={homeSchema}
       />
 
       <div className="space-y-12 pb-16">
@@ -395,32 +424,16 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="space-y-4">
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
-              <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                Are my uploaded images or passwords saved on your server?
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                No. ToolNest does not send your images, text, or passwords to any backend server. All image compression, conversions, QR codes, and password calculations happen exclusively in your local browser's memory using JavaScript and HTML5 Canvas.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
-              <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                Do I need to create an account or pay to use ToolNest?
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                No registration or subscription is required. All {TOOLS.length} tools are 100% free to use with unlimited operations.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
-              <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                Can I use ToolNest on my smartphone or tablet?
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Yes! ToolNest is designed with a mobile-first philosophy. All tools, download buttons, and converters work seamlessly on iOS Safari, Android Chrome, tablets, and desktop browsers.
-              </p>
-            </div>
+            {HOMEPAGE_FAQS.map((faq, idx) => (
+              <div key={idx} className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                  {faq.question}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
       </div>

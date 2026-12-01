@@ -1,9 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Upload, Download, FileText, Check, AlertCircle, RefreshCw, Eye, Image as ImageIcon, Sparkles } from 'lucide-react';
-import * as pdfjsLib from 'pdfjs-dist';
-
-// Set up pdfjs worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
 
 interface PageImage {
   pageNumber: number;
@@ -58,6 +54,8 @@ export const PdfToJpg: React.FC = () => {
     setError(null);
 
     try {
+      const pdfjsLib = await import('pdfjs-dist');
+      pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
       const arrayBuffer = await pdfFile.arrayBuffer();
       const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
       const pdfDoc = await loadingTask.promise;

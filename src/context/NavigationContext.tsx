@@ -56,9 +56,9 @@ function parsePathAndQuery(rawPath: string, queryString?: string): { route: Page
   return { route: { type: 'home' }, path: '/' };
 }
 
-function getCurrentNavState(): { route: PageRoute; path: string } {
+function getCurrentNavState(initialPath?: string): { route: PageRoute; path: string } {
   if (typeof window === 'undefined') {
-    return { route: { type: 'home' }, path: '/' };
+    return initialPath ? parsePathAndQuery(initialPath) : { route: { type: 'home' }, path: '/' };
   }
 
   // 1. Check if an active hash route exists (e.g. #/tools/image-compressor or #about)
@@ -73,8 +73,8 @@ function getCurrentNavState(): { route: PageRoute; path: string } {
   return parsePathAndQuery(window.location.pathname, window.location.search);
 }
 
-export const NavigationProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [navState, setNavState] = useState(() => getCurrentNavState());
+export const NavigationProvider: React.FC<{ children: ReactNode; initialPath?: string }> = ({ children, initialPath }) => {
+  const [navState, setNavState] = useState(() => getCurrentNavState(initialPath));
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {

@@ -1,5 +1,7 @@
-import React, { useLayoutEffect } from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 import { SITE_CONFIG } from '../../config/siteConfig';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 interface SEOProps {
   title?: string;
@@ -21,7 +23,7 @@ export const SEO: React.FC<SEOProps> = ({ title, description, canonical, canonic
       : `${SITE_CONFIG.baseUrl}/`;
   const canonicalUrl = (canonical || propCanonicalUrl || rawFallbackUrl).split('#')[0];
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     // Update Document Title
     document.title = fullTitle;
 
